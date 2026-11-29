@@ -410,6 +410,8 @@ fn redraw(app: &App) {
 
 mod accounts;
 mod arrange;
+#[cfg(feature = "plugins")]
+mod bring;
 mod calls;
 mod cards;
 mod channel_settings;
