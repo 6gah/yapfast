@@ -475,6 +475,11 @@ pub fn release_memory() {
 /// What the releases mean for this build under the layout's choices.
 fn outcome(choices: &UpdateChoices, found: &[Release]) -> Option<Outcome> {
     let build = crate::build_info::current();
+    // A tester's build (version `...+plugins-test.N`) never offers a release:
+    // updating would put a plain Yapfast, with no plugin ports, over it.
+    if build.version().contains("+plugins-test") {
+        return Some(Outcome::FromSource);
+    }
     let current = Version::parse(build.version())?;
     Some(update::decide(
         found,
