@@ -4743,6 +4743,25 @@ fn tag_label<'n>(spellings: impl IntoIterator<Item = &'n str>) -> String {
     })
 }
 
+/// The categories the plugin listings name, in the order they first appear,
+/// for the groups of the importer's list. A listing that names none shows
+/// under no group of its own.
+#[cfg(feature = "plugins")]
+fn categories(listings: &[Listing]) -> Vec<&str> {
+    let mut names: Vec<&str> = Vec::new();
+    for name in listings
+        .iter()
+        .filter(|listing| listing.kind == page::Kind::Plugin)
+        .map(|listing| listing.category.trim())
+        .filter(|name| !name.is_empty())
+    {
+        if !names.iter().any(|seen| seen.eq_ignore_ascii_case(name)) {
+            names.push(name);
+        }
+    }
+    names
+}
+
 /// The tags a plugin has, lowercase and once each: its tags and its category.
 #[cfg(feature = "plugins")]
 fn tags_of_listing(listing: &Listing) -> Vec<(String, &str)> {
