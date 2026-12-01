@@ -494,12 +494,21 @@ impl Application {
                         });
                         (vec![AppEffect::Plugin(Effect::Slots)], done)
                     }
-                    Err(error) => (
-                        Vec::new(),
-                        HostReturn::Error {
-                            message: error.to_string(),
-                        },
-                    ),
+                    Err(error) => {
+                        // A sound that won't play says so in the log, with
+                        // whose it was and why.
+                        tracing::warn!(
+                            %plugin,
+                            why = format!("{error:#}"),
+                            "a plugin's sound was refused"
+                        );
+                        (
+                            Vec::new(),
+                            HostReturn::Error {
+                                message: error.to_string(),
+                            },
+                        )
+                    }
                 }
             }
             // Answered when the dialog closes, by `plugins_save_file`; a call
