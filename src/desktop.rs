@@ -475,11 +475,6 @@ pub fn release_memory() {
 /// What the releases mean for this build under the layout's choices.
 fn outcome(choices: &UpdateChoices, found: &[Release]) -> Option<Outcome> {
     let build = crate::build_info::current();
-    // A tester's build (version `...+plugins-test.N`) never offers a release:
-    // updating would put a plain Yapfast, with no plugin ports, over it.
-    if build.version().contains("+plugins-test") {
-        return Some(Outcome::FromSource);
-    }
     let current = Version::parse(build.version())?;
     Some(update::decide(
         found,
@@ -639,7 +634,9 @@ impl yapfast_iced::Updates for Shell {
         let part = target.part();
         let reading = progress.clone();
         updating.install = Some(self.runtime.spawn(async move {
-            let result = install::prepare(&runtime, &client, &release, &target, reading).await;
+            let keys = update::signature::keys();
+            let result =
+                install::prepare(&runtime, &client, keys, &release, &target, reading).await;
             let mut updating = shared
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner);
