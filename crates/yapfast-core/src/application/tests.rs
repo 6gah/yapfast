@@ -310,6 +310,8 @@ mod pickers;
 #[cfg(all(feature = "plugins", feature = "discord"))]
 mod plugins_flicker;
 #[cfg(all(feature = "plugins", feature = "discord"))]
+mod plugins_keys;
+#[cfg(all(feature = "plugins", feature = "discord"))]
 mod plugins_more;
 #[cfg(all(feature = "plugins", feature = "discord"))]
 mod plugins_privacy;
