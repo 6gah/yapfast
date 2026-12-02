@@ -131,7 +131,10 @@ fn a_new_member_snapshot_keeps_the_badges_drawn_until_they_are_answered_again() 
     }
 
     // Another room's list is other people: what was said goes with it.
+    // Opening a room forgets the rows in sight (`rooms.rs`); the room the
+    // badges were answered for is what tells the lists apart.
     app.state.selected = Some("games".into());
+    app.visible_members.clear();
     app.dispatch(Action::VisibleMembers {
         room: "games".into(),
         ids: vec!["@bob:test".into()],
